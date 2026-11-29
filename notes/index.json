@@ -121,6 +121,18 @@
           "difficulty": null
         }
       ]
+    },
+    {
+      "title": "数据库",
+      "items": [
+        {
+          "id": "db1-data-types",
+          "num": "DB1",
+          "title": "数据类型",
+          "file": "notes/db1-data-types.md",
+          "difficulty": null
+        }
+      ]
     }
   ]
 }
