@@ -131,6 +131,13 @@
           "title": "数据类型",
           "file": "notes/db1-data-types.md",
           "difficulty": null
+        },
+        {
+          "id": "db2-constraints",
+          "num": "DB2",
+          "title": "约束",
+          "file": "notes/db2-constraints.md",
+          "difficulty": null
         }
       ]
     }
