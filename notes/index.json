@@ -145,6 +145,13 @@
           "title": "驱动 · 连接池 · 事务 · ORM",
           "file": "notes/db3-driver-orm.md",
           "difficulty": null
+        },
+        {
+          "id": "db3-1-full-flow",
+          "num": "DB3.1",
+          "title": "完整流程",
+          "file": "notes/db3-1-full-flow.md",
+          "difficulty": null
         }
       ]
     }
