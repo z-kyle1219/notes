@@ -152,6 +152,13 @@
           "title": "完整流程",
           "file": "notes/db3-1-full-flow.md",
           "difficulty": null
+        },
+        {
+          "id": "db4-index-optimization",
+          "num": "DB4",
+          "title": "索引与查询优化",
+          "file": "notes/db4-index-optimization.md",
+          "difficulty": null
         }
       ]
     }
