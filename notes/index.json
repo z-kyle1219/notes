@@ -161,6 +161,18 @@
           "difficulty": null
         }
       ]
+    },
+    {
+      "title": "后端 · 鉴权",
+      "items": [
+        {
+          "id": "auth-system",
+          "num": "AU1",
+          "title": "鉴权体系",
+          "file": "notes/auth-system.md",
+          "difficulty": null
+        }
+      ]
     }
   ]
 }
