@@ -173,6 +173,18 @@
           "difficulty": null
         }
       ]
+    },
+    {
+      "title": "数据校验",
+      "items": [
+        {
+          "id": "dv1-type-hints",
+          "num": "DV1",
+          "title": "类型提示 · 静态类型",
+          "file": "notes/dv1-type-hints.md",
+          "difficulty": null
+        }
+      ]
     }
   ]
 }
