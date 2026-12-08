@@ -185,6 +185,18 @@
           "difficulty": null
         }
       ]
+    },
+    {
+      "title": "可观测性",
+      "items": [
+        {
+          "id": "observability-log",
+          "num": "LOG1",
+          "title": "Log日志",
+          "file": "notes/observability-log.md",
+          "difficulty": null
+        }
+      ]
     }
   ]
 }
