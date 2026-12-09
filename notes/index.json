@@ -80,18 +80,6 @@
       ]
     },
     {
-      "title": "C 语言",
-      "items": [
-        {
-          "id": "c5-pointer",
-          "num": "C5",
-          "title": "指针",
-          "file": "notes/c5-pointer.md",
-          "difficulty": null
-        }
-      ]
-    },
-    {
       "title": "HTTP 协议",
       "items": [
         {
