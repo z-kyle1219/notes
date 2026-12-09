@@ -80,6 +80,18 @@
       ]
     },
     {
+      "title": "C 语言",
+      "items": [
+        {
+          "id": "c5-pointer",
+          "num": "C5",
+          "title": "指针",
+          "file": "notes/c5-pointer.md",
+          "difficulty": null
+        }
+      ]
+    },
+    {
       "title": "HTTP 协议",
       "items": [
         {
@@ -201,6 +213,18 @@
           "num": "LOG2",
           "title": "Trace 链路追踪",
           "file": "notes/observability-trace.md",
+          "difficulty": null
+        }
+      ]
+    },
+    {
+      "title": "Agent",
+      "items": [
+        {
+          "id": "agent1-tool-use",
+          "num": "AG1",
+          "title": "Tool Use",
+          "file": "notes/agent1-tool-use.md",
           "difficulty": null
         }
       ]
