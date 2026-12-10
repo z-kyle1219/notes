@@ -99,14 +99,97 @@
       ]
     },
     {
-      "title": "测试",
+      "title": "后端",
+      "id": "backend",
+      "chapter": true,
+      "intro": "backend-intro",
       "items": [
+        {
+          "id": "backend-intro",
+          "num": "BE",
+          "title": "后端 · 章节导语",
+          "file": "notes/backend.md",
+          "difficulty": null
+        },
+        {
+          "id": "observability-log",
+          "num": "LOG1",
+          "title": "Log日志",
+          "file": "notes/observability-log.md",
+          "difficulty": null,
+          "section": "可观测性"
+        },
+        {
+          "id": "observability-trace",
+          "num": "LOG2",
+          "title": "Trace 链路追踪",
+          "file": "notes/observability-trace.md",
+          "difficulty": null,
+          "section": "可观测性"
+        },
+        {
+          "id": "dv1-type-hints",
+          "num": "DV1",
+          "title": "类型提示 · 静态类型",
+          "file": "notes/dv1-type-hints.md",
+          "difficulty": null,
+          "section": "数据校验"
+        },
+        {
+          "id": "auth-system",
+          "num": "AU1",
+          "title": "鉴权体系",
+          "file": "notes/auth-system.md",
+          "difficulty": null,
+          "section": "后端 · 鉴权"
+        },
+        {
+          "id": "db1-data-types",
+          "num": "DB1",
+          "title": "数据类型",
+          "file": "notes/db1-data-types.md",
+          "difficulty": null,
+          "section": "数据库"
+        },
+        {
+          "id": "db2-constraints",
+          "num": "DB2",
+          "title": "约束",
+          "file": "notes/db2-constraints.md",
+          "difficulty": null,
+          "section": "数据库"
+        },
+        {
+          "id": "db3-driver-orm",
+          "num": "DB3",
+          "title": "驱动 · 连接池 · 事务 · ORM",
+          "file": "notes/db3-driver-orm.md",
+          "difficulty": null,
+          "section": "数据库"
+        },
+        {
+          "id": "db3-1-full-flow",
+          "num": "DB3.1",
+          "title": "完整流程",
+          "file": "notes/db3-1-full-flow.md",
+          "difficulty": null,
+          "section": "数据库"
+        },
+        {
+          "id": "db4-index-optimization",
+          "num": "DB4",
+          "title": "索引与查询优化",
+          "file": "notes/db4-index-optimization.md",
+          "difficulty": null,
+          "section": "数据库"
+        },
         {
           "id": "testing",
           "num": "T",
           "title": "测试 · 文档规范",
           "file": "notes/testing.md",
-          "difficulty": null
+          "difficulty": null,
+          "section": "测试"
         }
       ]
     },
@@ -118,89 +201,6 @@
           "num": "CO",
           "title": "手写笔记 · 原文转录稿",
           "file": "notes/co-handwritten-transcript.md",
-          "difficulty": null
-        }
-      ]
-    },
-    {
-      "title": "数据库",
-      "items": [
-        {
-          "id": "db1-data-types",
-          "num": "DB1",
-          "title": "数据类型",
-          "file": "notes/db1-data-types.md",
-          "difficulty": null
-        },
-        {
-          "id": "db2-constraints",
-          "num": "DB2",
-          "title": "约束",
-          "file": "notes/db2-constraints.md",
-          "difficulty": null
-        },
-        {
-          "id": "db3-driver-orm",
-          "num": "DB3",
-          "title": "驱动 · 连接池 · 事务 · ORM",
-          "file": "notes/db3-driver-orm.md",
-          "difficulty": null
-        },
-        {
-          "id": "db3-1-full-flow",
-          "num": "DB3.1",
-          "title": "完整流程",
-          "file": "notes/db3-1-full-flow.md",
-          "difficulty": null
-        },
-        {
-          "id": "db4-index-optimization",
-          "num": "DB4",
-          "title": "索引与查询优化",
-          "file": "notes/db4-index-optimization.md",
-          "difficulty": null
-        }
-      ]
-    },
-    {
-      "title": "后端 · 鉴权",
-      "items": [
-        {
-          "id": "auth-system",
-          "num": "AU1",
-          "title": "鉴权体系",
-          "file": "notes/auth-system.md",
-          "difficulty": null
-        }
-      ]
-    },
-    {
-      "title": "数据校验",
-      "items": [
-        {
-          "id": "dv1-type-hints",
-          "num": "DV1",
-          "title": "类型提示 · 静态类型",
-          "file": "notes/dv1-type-hints.md",
-          "difficulty": null
-        }
-      ]
-    },
-    {
-      "title": "可观测性",
-      "items": [
-        {
-          "id": "observability-log",
-          "num": "LOG1",
-          "title": "Log日志",
-          "file": "notes/observability-log.md",
-          "difficulty": null
-        },
-        {
-          "id": "observability-trace",
-          "num": "LOG2",
-          "title": "Trace 链路追踪",
-          "file": "notes/observability-trace.md",
           "difficulty": null
         }
       ]
