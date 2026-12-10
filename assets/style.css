@@ -248,6 +248,57 @@ body {
 .dot.medium { background: var(--medium); }
 .dot.hard { background: var(--hard); }
 
+/* ─── 可折叠章节 ─────────────────────────────────────── */
+.nav-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: color .15s var(--ease);
+}
+.nav-chapter-head:hover { color: var(--accent); }
+.nav-chapter-head .ch-caret {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--accent);
+  opacity: .8;
+  transition: transform .18s var(--ease);
+}
+.nav-chapter:not(.is-collapsed) .ch-caret { transform: rotate(90deg); }
+.nav-chapter-head .ch-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-chapter-head .ch-count {
+  font-size: 9px;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  border-radius: 2px;
+}
+.nav-chapter-body { padding-left: 12px; margin-top: 2px; }
+.nav-chapter.is-collapsed .nav-chapter-body { display: none; }
+.nav-chapter-body .nav-item::before { content: "·"; }
+.nav-chapter-body .nav-item.active::before { content: "▸"; }
+.nav-subgroup { margin-top: 8px; }
+.nav-subgroup .nav-group-title {
+  padding: 0 8px 4px;
+  font-size: 8.5px;
+  letter-spacing: .14em;
+}
+
 .side-foot {
   padding: 11px 20px;
   border-top: 1px solid var(--line);
@@ -744,6 +795,53 @@ body {
   margin-top: 40px;
 }
 .term-end .prompt { color: var(--accent); }
+
+/* ─── 章节文章清单 ─────────────────────────────────────── */
+.chapter-files {
+  margin: 46px 0 6px;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+.cf-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.cf-head .cf-prompt { color: var(--accent); }
+.cf-head .cf-count { margin-left: auto; font-size: 9px; }
+.cf-sec {
+  padding: 10px 12px 5px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--ink-3);
+}
+.cf-sec .cf-hash { color: var(--accent); opacity: .6; margin-right: 4px; }
+.cf-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  border-bottom: 1px dashed var(--line);
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.cf-item:last-child { border-bottom: 0; }
+.cf-item:hover { background: var(--accent-soft); color: var(--accent); }
+.cf-num { min-width: 34px; color: var(--ink-3); font-size: 9.5px; }
+.cf-title { flex: 1; min-width: 0; color: var(--ink); }
+.cf-item:hover .cf-title { color: var(--accent); }
+.cf-go { color: var(--accent); opacity: .55; }
 
 /* ─── 前后篇 ───────────────────────────────────────────── */
 .doc-nav {

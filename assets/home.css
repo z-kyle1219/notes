@@ -506,6 +506,14 @@ body {
   color: var(--ink-3);
 }
 .idx-group::before { content: "# "; opacity: .6; }
+.idx-subgroup {
+  padding: 10px 0 4px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .14em;
+  color: var(--ink-3);
+}
+.idx-subgroup::before { content: "# "; opacity: .55; }
 
 .idx-row {
   display: grid;

@@ -75,21 +75,79 @@
   var CN = { easy: "简单", medium: "中等", hard: "困难" };
 
   /* ── 侧栏 ─────────────────────────────────────────── */
+  function navItemHtml(it) {
+    var num = it.num ? '<span class="nav-num">' + esc(it.num) + "</span>" : '<span class="nav-num"></span>';
+    var dot = it.difficulty ? '<span class="dot ' + it.difficulty + '"></span>' : "";
+    return '<a class="nav-item" data-id="' + esc(it.id) + '" href="#/' + encodeURIComponent(it.id) + '">' +
+      num + '<span class="nav-label">' + esc(it.title) + "</span>" + dot + "</a>";
+  }
+
+  function chapterWrap(g) {
+    var gi = manifest.groups.indexOf(g);
+    return navEl.querySelector('.nav-chapter[data-group="' + gi + '"]');
+  }
+
+  function setChapterOpen(g, open) {
+    var wrap = chapterWrap(g);
+    if (!wrap) return;
+    wrap.classList.toggle("is-collapsed", !open);
+    var head = wrap.querySelector(".nav-chapter-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function toggleChapter(g, navigate) {
+    var wrap = chapterWrap(g);
+    if (!wrap) return;
+    var willOpen = wrap.classList.contains("is-collapsed");
+    setChapterOpen(g, willOpen);
+    if (willOpen && navigate) {
+      goto(g.intro || (g.items[0] && g.items[0].id));
+    }
+  }
+
   function buildNav() {
     var html = "";
     manifest.groups.forEach(function (g) {
-      html += '<div class="nav-group"><div class="nav-group-title">' + esc(g.title) + "</div>";
-      g.items.forEach(function (it) {
-        var num = it.num ? '<span class="nav-num">' + esc(it.num) + "</span>" : '<span class="nav-num"></span>';
-        var dot = it.difficulty ? '<span class="dot ' + it.difficulty + '"></span>' : "";
-        html += '<a class="nav-item" data-id="' + esc(it.id) + '" href="#/' + encodeURIComponent(it.id) + '">' +
-          num + '<span class="nav-label">' + esc(it.title) + "</span>" + dot + "</a>";
-      });
-      html += "</div>";
+      if (g.chapter) {
+        var gi = manifest.groups.indexOf(g);
+        var introId = g.intro || (g.items[0] && g.items[0].id);
+        html += '<div class="nav-group nav-chapter is-collapsed" data-group="' + gi + '">';
+        html += '<button class="nav-chapter-head" type="button" data-group="' + gi +
+          '" data-intro="' + esc(introId) + '" aria-expanded="false">' +
+          '<span class="ch-caret">▸</span>' +
+          '<span class="ch-name">' + esc(g.title) + "</span>" +
+          '<span class="ch-count">' + g.items.length + "</span>" +
+          "</button>";
+        var body = "";
+        var curSec = null;
+        var openSub = false;
+        g.items.forEach(function (it) {
+          if (it.section && it.section !== curSec) {
+            if (openSub) body += "</div>";
+            body += '<div class="nav-subgroup"><div class="nav-group-title">' + esc(it.section) + "</div>";
+            curSec = it.section;
+            openSub = true;
+          }
+          body += navItemHtml(it);
+        });
+        if (openSub) body += "</div>";
+        html += '<div class="nav-chapter-body">' + body + "</div>";
+        html += "</div>";
+      } else {
+        html += '<div class="nav-group"><div class="nav-group-title">' + esc(g.title) + "</div>";
+        g.items.forEach(function (it) { html += navItemHtml(it); });
+        html += "</div>";
+      }
     });
     navEl.innerHTML = '<div class="nav-ind" id="navInd"></div>' + html;
 
     navEl.addEventListener("click", function (e) {
+      var head = e.target.closest(".nav-chapter-head");
+      if (head) {
+        e.preventDefault();
+        toggleChapter(manifest.groups[Number(head.getAttribute("data-group"))], true);
+        return;
+      }
       var a = e.target.closest(".nav-item");
       if (a) { e.preventDefault(); goto(a.getAttribute("data-id")); }
     });
@@ -113,6 +171,7 @@
       a.classList.toggle("active", on);
       if (on) activeEl = a;
     });
+    if (activeEl && activeEl.closest(".nav-chapter.is-collapsed")) activeEl = null;
     if (activeEl && activeEl.scrollIntoView) {
       activeEl.scrollIntoView({ block: "nearest" });
     }
@@ -146,6 +205,39 @@
     else if (badges) head += '<div class="doc-sub" style="border:0;padding:0;margin-bottom:34px"></div>';
 
     contentEl.innerHTML = head + html;
+
+    // 章节导语页：自动列出本章收录的文章
+    if (item._group && item._group.chapter &&
+        item.id === (item._group.intro || (item._group.items[0] && item._group.items[0].id))) {
+      var g = item._group;
+      var files = g.items.filter(function (x) { return x.id !== item.id; });
+      if (files.length) {
+        var fl = '<div class="chapter-files">' +
+          '<div class="cf-head"><span class="cf-prompt">$</span> ls ./notes/' + esc(g.id || "chapter") + '/*' +
+          '<span class="cf-count">' + files.length + ' FILES</span></div>';
+        var curSec = null;
+        fl += files.map(function (x) {
+          var seg = "";
+          if (x.section && x.section !== curSec) {
+            seg += '<div class="cf-sec"><span class="cf-hash">#</span>' + esc(x.section) + "</div>";
+            curSec = x.section;
+          }
+          seg += '<a class="cf-item" href="#/' + encodeURIComponent(x.id) + '" data-id="' + esc(x.id) + '">' +
+            '<span class="cf-num">' + esc(x.num || "—") + "</span>" +
+            '<span class="cf-title">' + esc(x.title) + "</span>" +
+            '<span class="cf-go">→</span></a>';
+          return seg;
+        }).join("");
+        fl += "</div>";
+        contentEl.insertAdjacentHTML("beforeend", fl);
+        $$(".cf-item", contentEl).forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            goto(a.getAttribute("data-id"));
+          });
+        });
+      }
+    }
 
     var h1el = contentEl.querySelector("h1");
     if (h1el) h1el.setAttribute("data-num", item.num || "");
@@ -551,7 +643,7 @@
       .then(function (data) {
         manifest = data;
         manifest.groups.forEach(function (g) {
-          g.items.forEach(function (it) { flat.push(it); byId[it.id] = it; });
+          g.items.forEach(function (it) { it._group = g; flat.push(it); byId[it.id] = it; });
         });
         buildNav();
 

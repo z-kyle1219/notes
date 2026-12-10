@@ -145,7 +145,12 @@
     var html = "";
     groups.forEach(function (g) {
       html += '<div class="idx-group">' + esc(g.title) + "</div>";
+      var curSec = null;
       g.items.forEach(function (it) {
+        if (it.section && it.section !== curSec) {
+          html += '<div class="idx-subgroup">' + esc(it.section) + "</div>";
+          curSec = it.section;
+        }
         var tags = "";
         if (it.tags && it.tags.length) {
           tags = it.tags.map(function (t) { return "#" + t; }).join(" ");
