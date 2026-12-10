@@ -214,6 +214,13 @@
           "title": "Tool Use",
           "file": "notes/agent1-tool-use.md",
           "difficulty": null
+        },
+        {
+          "id": "agent2-rag",
+          "num": "AG2",
+          "title": "RAG 检索增强生成",
+          "file": "notes/agent2-rag.md",
+          "difficulty": null
         }
       ]
     }
