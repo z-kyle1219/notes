@@ -190,6 +190,14 @@
           "file": "notes/testing.md",
           "difficulty": null,
           "section": "测试"
+        },
+        {
+          "id": "async-concurrency",
+          "num": "AC",
+          "title": "并发、并行与异步调度",
+          "file": "notes/async-concurrency.md",
+          "difficulty": null,
+          "section": "并发与异步"
         }
       ]
     },
