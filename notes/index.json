@@ -210,6 +210,13 @@
           "title": "手写笔记 · 原文转录稿",
           "file": "notes/co-handwritten-transcript.md",
           "difficulty": null
+        },
+        {
+          "id": "co-handwritten-01",
+          "num": "CO1",
+          "title": "手写笔记 · 计算机的组成",
+          "file": "notes/co-handwritten-01.md",
+          "difficulty": null
         }
       ]
     },
