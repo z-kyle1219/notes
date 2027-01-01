@@ -252,6 +252,13 @@
           "title": "CPU 与寄存器",
           "file": "notes/co-handwritten-06.md",
           "difficulty": null
+        },
+        {
+          "id": "co-handwritten-07",
+          "num": "CO7",
+          "title": "指令周期",
+          "file": "notes/co-handwritten-07.md",
+          "difficulty": null
         }
       ]
     },
