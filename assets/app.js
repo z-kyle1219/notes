@@ -571,7 +571,7 @@
       var it = queue.shift();
       if (!it) return;
       if (cache[it.file]) { buildIndexEntry(it, cache[it.file]); return setTimeout(worker, 0); }
-      fetch(it.file, { cache: "force-cache" })
+      fetch(it.file, { cache: "no-cache" })
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (t) { if (t) { cache[it.file] = t; buildIndexEntry(it, t); } })
         .catch(function () {})
