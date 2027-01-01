@@ -207,15 +207,43 @@
         {
           "id": "co-handwritten-transcript",
           "num": "CO",
-          "title": "手写笔记 · 原文转录稿",
+          "title": "原文转录稿",
           "file": "notes/co-handwritten-transcript.md",
           "difficulty": null
         },
         {
           "id": "co-handwritten-01",
           "num": "CO1",
-          "title": "手写笔记 · 计算机的组成",
+          "title": "计算机的组成",
           "file": "notes/co-handwritten-01.md",
+          "difficulty": null
+        },
+        {
+          "id": "co-handwritten-02",
+          "num": "CO2",
+          "title": "指令的组成",
+          "file": "notes/co-handwritten-02.md",
+          "difficulty": null
+        },
+        {
+          "id": "co-handwritten-03",
+          "num": "CO3",
+          "title": "指令和地址",
+          "file": "notes/co-handwritten-03.md",
+          "difficulty": null
+        },
+        {
+          "id": "co-handwritten-04",
+          "num": "CO4",
+          "title": "操作数与寻址方式",
+          "file": "notes/co-handwritten-04.md",
+          "difficulty": null
+        },
+        {
+          "id": "co-handwritten-05",
+          "num": "CO5",
+          "title": "指令集设计",
+          "file": "notes/co-handwritten-05.md",
           "difficulty": null
         }
       ]
