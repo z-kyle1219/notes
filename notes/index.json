@@ -245,6 +245,13 @@
           "title": "指令集设计",
           "file": "notes/co-handwritten-05.md",
           "difficulty": null
+        },
+        {
+          "id": "co-handwritten-06",
+          "num": "CO6",
+          "title": "CPU 与寄存器",
+          "file": "notes/co-handwritten-06.md",
+          "difficulty": null
         }
       ]
     },
