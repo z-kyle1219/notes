@@ -198,7 +198,7 @@
     var tagsEl = $("#statTags");
 
     items.forEach(function (it) {
-      fetch(it.file, { cache: "force-cache" })
+      fetch(it.file, { cache: "no-cache" })
         .then(function (r) { return r.ok ? r.text() : null; })
         .then(function (text) {
           if (!text) return;
