@@ -259,6 +259,13 @@
           "title": "指令周期与微操作",
           "file": "notes/co-handwritten-07.md",
           "difficulty": null
+        },
+        {
+          "id": "co-handwritten-08",
+          "num": "CO8",
+          "title": "指令流水线",
+          "file": "notes/co-handwritten-08.md",
+          "difficulty": null
         }
       ]
     },
