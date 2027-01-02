@@ -266,6 +266,13 @@
           "title": "指令流水线",
           "file": "notes/co-handwritten-08.md",
           "difficulty": null
+        },
+        {
+          "id": "co-handwritten-09",
+          "num": "CO9",
+          "title": "CISC 与 RISC",
+          "file": "notes/co-handwritten-09.md",
+          "difficulty": null
         }
       ]
     },
